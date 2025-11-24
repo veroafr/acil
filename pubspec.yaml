@@ -1,0 +1,33 @@
+name: acil_webpage
+description: "Sistema web multiplataforma para ACIL"
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ">=3.7.0 <4.0.0"  # usa una versión estable; evita dev builds
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  provider: ^6.1.5
+  flutter_dotenv: ^6.0.0
+  getwidget: ^7.0.0
+  flutter_html: ^3.0.0
+  flutter_secure_storage: ^9.2.2   # para guardar el JWT con seguridad
+  font_awesome_flutter: ^10.7.0    # íconos de Instagram y otros
+  url_launcher: ^6.3.0
+  intl: ^0.20.2
+  flutter_staggered_grid_view: ^0.7.0  # <- ADICIONADO
+  flutter_easy_recaptcha_v2: ^0.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/img/
+    - assets/.env

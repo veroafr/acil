@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- reCAPTCHA v3 (Invisible) - SUA SITE KEY -->
+    <script src="https://www.google.com/recaptcha/api.js?render=6LdEThIsAAAAAPhM8j6pDUUPIvH1_R7uTbWYAXDh"></script>
+
+    <style>
+      /* Remove qualquer margem do body */
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+      }
+
+      /* Um loading minimalista e discreto */
+      .loading {
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        color: #555;
+        opacity: 0.7;
+        animation: fade 1s infinite alternate;
+      }
+
+      @keyframes fade {
+        from { opacity: 0.3; }
+        to   { opacity: 1; }
+      }
+    </style>
+
+    <script>
+      function initRecaptcha() {
+        if (!grecaptcha || typeof grecaptcha.ready !== "function") {
+          console.error("⚠️ reCAPTCHA não carregou.");
+          return;
+        }
+
+        grecaptcha.ready(function () {
+          grecaptcha
+            .execute(
+              "6LdEThIsAAAAAPhM8j6pDUUPIvH1_R7uTbWYAXDh", // SITE KEY
+              { action: "submit" }
+            )
+            .then(function (token) {
+              // Envia o token para o Flutter via postMessage
+              window.parent.postMessage(
+                JSON.stringify({
+                  type: "recaptcha",
+                  token: token,
+                }),
+                "*"
+              );
+            })
+            .catch(function (err) {
+              console.error("Erro no reCAPTCHA:", err);
+            });
+        });
+      }
+    </script>
+  </head>
+
+  <body onload="initRecaptcha()">
+    <!-- Texto discreto enquanto valida -->
+    <div class="loading">Validando segurança…</div>
+  </body>
+</html>
